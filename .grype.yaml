@@ -336,3 +336,12 @@ ignore:
     package:
       name: pam-libs
       type: rpm
+
+  # expat 2.11.0-0.2.hum1 in the current Hummingbird base: High, no fixed
+  # version published yet. The service parses no XML (JSON over HTTP only;
+  # pyexpat is never imported).
+  # expires: 2027-01-15
+  - vulnerability: CVE-2026-141595
+    package:
+      name: expat
+      type: rpm
