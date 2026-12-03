@@ -9,7 +9,7 @@
 # No OS packages are installed: opencv-python-headless, numpy and shapely ship
 # manylinux wheels that bundle their native libraries (no libGL needed).
 
-FROM registry.access.redhat.com/hi/python:3.15-builder@sha256:1d22bdc2a76221b47842c8b77afbc68bea577e5480b4ed51a5384712b84385f6 AS build
+FROM registry.access.redhat.com/hi/python:3.15-builder@sha256:d37fe6454ffd363a8983c2b6742a8cead13d04222990d807e574eb7ced0503f8 AS build
 
 # The builder image runs as 65532 too; installing into /opt needs root.
 USER 0
@@ -20,7 +20,7 @@ COPY requirements.txt /tmp/requirements.txt
 RUN /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt \
     && /opt/venv/bin/pip uninstall -y pip
 
-FROM registry.access.redhat.com/hi/python:3.15@sha256:1739a8c22a807a31cb06a266747b72a276d8e416910a920941b168681a72420b
+FROM registry.access.redhat.com/hi/python:3.15@sha256:7ce8a7370b39a973a1daa80c0642e9550de2e379062186f0a6587f5a5040a7c0
 
 WORKDIR /app
 
